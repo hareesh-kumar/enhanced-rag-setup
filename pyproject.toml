@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag_system"
+version = "1.0.0"
+description = "Advanced RAG System for Code Analysis"
+authors = [
+    {name = "RAG System Team"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "click",
+    "rich",
+    "pyyaml",
+    "chromadb",
+    "voyageai",
+    "nltk",
+    "transformers",
+    "torch",
+    "numpy",
+    "pandas",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "python-dotenv",
+    "requests",
+    "aiofiles",
+    "watchdog",
+    "tqdm",
+    "colorama",
+    "termcolor",
+    "tabulate",
+    "pygments",
+    "tree-sitter-language-pack",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "flake8",
+    "mypy",
+    "pre-commit",
+]
+
+[project.scripts]
+rag-index = "rag_system.cli:index"
+rag-query = "rag_system.cli:query"
+rag-status = "rag_system.cli:status"
+rag-stats = "rag_system.cli:stats"
+rag-cleanup = "rag_system.cli:cleanup"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

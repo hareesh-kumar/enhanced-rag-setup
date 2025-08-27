@@ -1,0 +1,216 @@
+# RAG System Configuration
+# This file contains all configuration parameters for the RAG system
+
+# Input and Output Directories
+directories:
+  # Source code directory to be processed
+  source_code: "./codebase/mkmapits"
+  
+  # Vector database storage directory
+  vector_db: "./vector_db/mkmapits"
+  
+  # Log files directory
+  logs: "./logs/mkmapits"
+  
+  # Temporary files directory
+  temp: "./temp/mkmapits"
+
+# VoyageAI Configuration
+voyageai:
+  # Your VoyageAI API key
+  api_key: "pa-vh1sj2Q4c4IYNTCWq7_2joMlgaebsmSz7NQOcd6qsIq"
+  
+  # Model to use for embeddings
+  model: "voyage-code-3"
+  
+  # Embedding dimension
+  embedding_dimension: 1024
+  
+  # Batch size for embedding requests
+  batch_size: 32
+  
+  # Maximum retries for API calls
+  max_retries: 3
+  
+  # Timeout for API calls (seconds)
+  timeout: 30
+
+# ChromaDB Configuration
+chromadb:
+  # Persist data to disk
+  persist_directory: "./vector_db/mkmapits"
+  
+  # Collection name for code chunks
+  collection_name: "code_chunks"
+  
+  # Distance metric for similarity search
+  distance_metric: "cosine"
+  
+  # Number of results to return in queries
+  top_k: 5
+
+# Tree-sitter Configuration
+tree_sitter:
+  # Maximum chunk size in tokens
+  max_chunk_size: 3000
+  
+  # Minimum chunk size in tokens
+  min_chunk_size: 250
+  
+  # Whether to merge small adjacent chunks
+  merge_small_chunks: true
+  
+  # Languages to support
+  supported_languages:
+    - "python"
+    - "javascript"
+    - "typescript"
+    - "java"
+    - "csharp"
+    - "go"
+    - "rust"
+    - "php"
+    - "ruby"
+    - "aspnet"
+    - "classic_asp"
+
+# Chunking Configuration
+chunking:
+  # Chunking strategy: "ast", "semantic", "hybrid"
+  strategy: "hybrid"
+  
+  # Whether to preserve AST node boundaries
+  preserve_ast_boundaries: true
+  
+  # Quality threshold for chunks (0.0 - 1.0)
+  quality_threshold: 0.7
+  
+  # Whether to include comments in chunks
+  include_comments: true
+  
+  # Whether to include whitespace in chunks
+  include_whitespace: false
+
+# Metadata Extraction
+metadata:
+  # Extract function signatures
+  extract_functions: true
+  
+  # Extract class definitions
+  extract_classes: true
+  
+  # Extract import statements
+  extract_imports: true
+  
+  # Extract variable declarations
+  extract_variables: true
+  
+  # Calculate complexity metrics
+  calculate_complexity: true
+  
+  # Extract design patterns
+  extract_patterns: true
+  
+  # Extract security concerns
+  extract_security: true
+
+# Processing Configuration
+processing:
+  # Number of worker threads for parallel processing
+  max_workers: 4
+  
+  # Maximum file size to process (MB)
+  max_file_size_mb: 50
+  
+  # File extensions to process
+  file_extensions:
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".jsx"
+    - ".tsx"
+    - ".java"
+    - ".cs"
+    - ".vb"
+    - ".go"
+    - ".rs"
+    - ".php"
+    - ".rb"
+    - ".aspx"
+    - ".ascx"
+    - ".master"
+    - ".asp"
+    - ".inc"
+    - ".config"
+    - ".xml"
+    - ".json"
+    - ".yaml"
+    - ".yml"
+    - ".tf"
+    - "Dockerfile"
+  
+  # Files to exclude (patterns)
+  exclude_patterns:
+    - "**/node_modules/**"
+    - "**/__pycache__/**"
+    - "**/.git/**"
+    - "**/bin/**"
+    - "**/obj/**"
+    - "**/target/**"
+    - "**/dist/**"
+    - "**/build/**"
+    - "**/*.min.js"
+    - "**/*.min.css"
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log file rotation
+  max_file_size_mb: 100
+  backup_count: 5
+  
+  # Console logging
+  console_logging: true
+  
+  # File logging
+  file_logging: true
+
+# Performance Configuration
+performance:
+  # Enable AST caching
+  enable_ast_cache: true
+  
+  # AST cache size (number of files)
+  ast_cache_size: 1000
+  
+  # Enable incremental indexing
+  enable_incremental: true
+  
+  # Memory usage limit (MB)
+  memory_limit_mb: 2048
+  
+  # Process files in batches
+  batch_processing: true
+  batch_size: 100
+
+# Query Configuration
+query:
+  # Default similarity threshold
+  similarity_threshold: 0.7
+  
+  # Maximum results to return
+  max_results: 10
+  
+  # Enable metadata filtering
+  enable_metadata_filtering: true
+  
+  # Enable semantic search
+  enable_semantic_search: true
+  
+  # Enable fuzzy matching
+  enable_fuzzy_matching: true
